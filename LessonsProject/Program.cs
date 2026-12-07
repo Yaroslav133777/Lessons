@@ -20,8 +20,8 @@ public class Program
     static void Main(string[] args)
     {
         using LessonApplication lessonApplication = new LessonApplication(args.Contains("--log"));
-        Menu menu = new Menu(
-        [
+        Menu menu = new Menu
+        ([
             new("Добавить запись", lessonApplication.AddLesson),
             new("Показать список записей", lessonApplication.ShowLessons),
             new("Считать и добавить данные с файлы", lessonApplication.ReadFromFile),
