@@ -8,6 +8,6 @@ public class Seminar: RegularLesson
     public override string GetInfo()
     {
         return base.GetInfo() + "\n" + $"Наличие домашней работы - {HasHomework}\n"  +
-                      $"Дедлайн работы - {HomeworkDeadLine}\n"; ;
+                      $"Дедлайн работы - {LessonDateFormat.Format(HomeworkDeadLine)}\n"; ;
     }
 }

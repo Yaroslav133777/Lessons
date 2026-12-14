@@ -4,8 +4,7 @@ public class SeminarParser : IParser<Seminar>
 {
     private DateOnly? TryParseDate(string value)
     {
-        bool ok = DateOnly.TryParse(value, out DateOnly date);
-        return ok ? date : null;
+        return LessonDateFormat.TryParse(value, out DateOnly date) ? date : null;
     }
     public Seminar? ParseFromString(string itemInfo)
     {
@@ -30,6 +29,6 @@ public class SeminarParser : IParser<Seminar>
 
     public string FormatToString(Seminar item)
     {
-        return $"{item.Date}, {item.AudienceName}, {item.ProfessorName}, {item.HasHomework}, {item.HomeworkDeadLine}";
+        return $"{LessonDateFormat.Format(item.Date)}, {item.AudienceName}, {item.ProfessorName}, {item.HasHomework}, {LessonDateFormat.Format(item.HomeworkDeadLine)}";
     }
 }

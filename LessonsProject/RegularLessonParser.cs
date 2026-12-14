@@ -7,8 +7,7 @@ public class RegularLessonParser : IParser<RegularLesson>
         string[] lessonParts = lessonInfo.Split(',');
         if (lessonParts.Length != 3)
             return null;
-        bool tryDate = DateOnly.TryParse(lessonParts[0].Trim(), out DateOnly date);
-        if (!tryDate)
+        if (!LessonDateFormat.TryParse(lessonParts[0].Trim(), out DateOnly date))
             return null;
         string audienceName = lessonParts[1].Trim();
         string professorName = lessonParts[2].Trim();
@@ -17,6 +16,6 @@ public class RegularLessonParser : IParser<RegularLesson>
 
     public string FormatToString(RegularLesson item)
     {
-        return $"{item.Date}, {item.AudienceName}, {item.ProfessorName}";
+        return $"{LessonDateFormat.Format(item.Date)}, {item.AudienceName}, {item.ProfessorName}";
     }
 }
