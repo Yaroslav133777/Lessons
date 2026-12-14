@@ -1,6 +1,6 @@
 ## Установка
 
-В релизе 6 архивов: 3 платформы × 2 варианта. Скачайте только нужный.
+В релизе 8 архивов: 4 платформы × 2 варианта. Скачайте только нужный.
 
 ### Без .NET — всё уже внутри
 
@@ -9,6 +9,7 @@
 | Windows | x64 | `LessonsProject-vX.Y.Z-windows-x64-standalone.zip` |
 | Linux | x64 | `LessonsProject-vX.Y.Z-linux-x64-standalone.zip` |
 | macOS | Apple Silicon | `LessonsProject-vX.Y.Z-macos-apple-silicon-standalone.zip` |
+| macOS | Intel | `LessonsProject-vX.Y.Z-macos-intel-standalone.zip` |
 
 ### С .NET Runtime 11
 
@@ -17,6 +18,7 @@
 | Windows | x64 | `LessonsProject-vX.Y.Z-windows-x64-requires-dotnet.zip` |
 | Linux | x64 | `LessonsProject-vX.Y.Z-linux-x64-requires-dotnet.zip` |
 | macOS | Apple Silicon | `LessonsProject-vX.Y.Z-macos-apple-silicon-requires-dotnet.zip` |
+| macOS | Intel | `LessonsProject-vX.Y.Z-macos-intel-requires-dotnet.zip` |
 
 Для варианта `requires-dotnet` нужен [.NET Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0).
 
