@@ -120,7 +120,10 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      # Чекаутим коммит по SHA, а не по тегу: тег может быть удалён во время сборки.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
 
       - uses: actions/download-artifact@v8
         with:
@@ -155,8 +158,8 @@ jobs:
           sed "s/vX.Y.Z/${RELEASE_TAG}/g" .github/release-notes.md > release-notes.md
           gh release create "${RELEASE_TAG}" release-assets/* \
             --repo "${GITHUB_REPOSITORY}" \
+            --target "${GITHUB_SHA}" \
             --title "LessonsProject ${RELEASE_TAG}" \
             --notes "$(cat release-notes.md)" \
             --generate-notes \
-            --latest \
-            --verify-tag
+            --latest
