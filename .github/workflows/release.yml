@@ -127,6 +127,12 @@ jobs:
           path: release-assets
           merge-multiple: true
 
+      # Пересоздаём релиз, если он уже существует (например, при перезапуске).
+      - name: Delete existing release for this tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release delete "${RELEASE_TAG}" --repo "${GITHUB_REPOSITORY}" --yes 2>/dev/null || true
+
       # Оставляем только релиз v1: удаляем старые релизы и теги v1.0.x.
       - name: Remove old v1.0.x releases and tags
         env:
