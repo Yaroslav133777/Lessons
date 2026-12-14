@@ -9,7 +9,7 @@ on:
       tag:
         description: "Тег релиза (должен уже существовать)"
         required: true
-        default: "v1"
+        default: "v1.0.0"
 
 permissions:
   contents: write
@@ -133,13 +133,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release delete "${RELEASE_TAG}" --repo "${GITHUB_REPOSITORY}" --yes 2>/dev/null || true
 
-      # Оставляем только релиз v1: удаляем старые релизы и теги v1.0.x.
-      - name: Remove old v1.0.x releases and tags
+      # Удаляем старые релизы и теги, кроме текущего.
+      - name: Remove old releases and tags
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
-          for tag in v1.0.0 v1.0.1 v1.0.2 v1.0.3; do
+          for tag in v1 v1.0.0 v1.0.1 v1.0.2 v1.0.3; do
             if [ "$tag" = "${RELEASE_TAG}" ]; then
               continue
             fi

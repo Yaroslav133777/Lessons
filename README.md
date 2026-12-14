@@ -12,19 +12,19 @@
 
 | Система | Архитектура | Файл |
 | --- | --- | --- |
-| Windows | x64 | `LessonsProject-v1-windows-x64-standalone.zip` |
-| Linux | x64 | `LessonsProject-v1-linux-x64-standalone.zip` |
-| macOS | Apple Silicon | `LessonsProject-v1-macos-apple-silicon-standalone.zip` |
-| macOS | Intel | `LessonsProject-v1-macos-intel-standalone.zip` |
+| Windows | x64 | `LessonsProject-v1.0.0-windows-x64-standalone.zip` |
+| Linux | x64 | `LessonsProject-v1.0.0-linux-x64-standalone.zip` |
+| macOS | Apple Silicon | `LessonsProject-v1.0.0-macos-apple-silicon-standalone.zip` |
+| macOS | Intel | `LessonsProject-v1.0.0-macos-intel-standalone.zip` |
 
 ### С .NET Runtime 11
 
 | Система | Архитектура | Файл |
 | --- | --- | --- |
-| Windows | x64 | `LessonsProject-v1-windows-x64-requires-dotnet.zip` |
-| Linux | x64 | `LessonsProject-v1-linux-x64-requires-dotnet.zip` |
-| macOS | Apple Silicon | `LessonsProject-v1-macos-apple-silicon-requires-dotnet.zip` |
-| macOS | Intel | `LessonsProject-v1-macos-intel-requires-dotnet.zip` |
+| Windows | x64 | `LessonsProject-v1.0.0-windows-x64-requires-dotnet.zip` |
+| Linux | x64 | `LessonsProject-v1.0.0-linux-x64-requires-dotnet.zip` |
+| macOS | Apple Silicon | `LessonsProject-v1.0.0-macos-apple-silicon-requires-dotnet.zip` |
+| macOS | Intel | `LessonsProject-v1.0.0-macos-intel-requires-dotnet.zip` |
 
 * **`standalone`** — ничего устанавливать не нужно, все зависимости уже в архиве.
 * **`requires-dotnet`** — лёгкий вариант, требует установленный [.NET Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0).
@@ -70,8 +70,8 @@ dotnet test UnitTests/UnitTests.csproj -c Release
 Чтобы выпустить новую версию, поставьте тег и отправьте его на GitHub:
 
 ```bash
-git tag v1
-git push origin v1
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 Ручная публикация одного архива:
