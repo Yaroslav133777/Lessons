@@ -1,6 +1,6 @@
 ## Установка
 
-В релизе 8 архивов: по два на каждую платформу. Скачайте только нужный.
+В релизе 6 архивов: 3 платформы × 2 варианта. Скачайте только нужный.
 
 ### Без .NET — всё уже внутри
 
@@ -8,8 +8,7 @@
 | --- | --- | --- |
 | Windows | x64 | `LessonsProject-vX.Y.Z-windows-x64-standalone.zip` |
 | Linux | x64 | `LessonsProject-vX.Y.Z-linux-x64-standalone.zip` |
-| macOS | Apple Silicon (M1/M2/M3/M4) | `LessonsProject-vX.Y.Z-macos-apple-silicon-standalone.zip` |
-| macOS | Intel | `LessonsProject-vX.Y.Z-macos-intel-standalone.zip` |
+| macOS | Apple Silicon | `LessonsProject-vX.Y.Z-macos-apple-silicon-standalone.zip` |
 
 ### С .NET Runtime 11
 
@@ -17,20 +16,15 @@
 | --- | --- | --- |
 | Windows | x64 | `LessonsProject-vX.Y.Z-windows-x64-requires-dotnet.zip` |
 | Linux | x64 | `LessonsProject-vX.Y.Z-linux-x64-requires-dotnet.zip` |
-| macOS | Apple Silicon (M1/M2/M3/M4) | `LessonsProject-vX.Y.Z-macos-apple-silicon-requires-dotnet.zip` |
-| macOS | Intel | `LessonsProject-vX.Y.Z-macos-intel-requires-dotnet.zip` |
+| macOS | Apple Silicon | `LessonsProject-vX.Y.Z-macos-apple-silicon-requires-dotnet.zip` |
 
 Для варианта `requires-dotnet` нужен [.NET Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0).
 
 ### Запуск
 
 1. Распакуйте архив.
-2. Запустите `LessonsProject.exe` (Windows) или `./LessonsProject` (macOS/Linux).
-3. На macOS при блокировке неподписанного приложения выполните:
-   ```bash
-   xattr -d com.apple.quarantine ./LessonsProject
-   ```
+2. Дважды кликните по `LessonsProject.exe` (Windows) или `LessonsProject` (macOS/Linux).
 
-Контрольные суммы всех архивов — в `SHA256SUMS.txt`.
+Если macOS блокирует запуск: откройте **Системные настройки → Конфиденциальность и безопасность** и нажмите **«Всё равно открыть»**.
 
 Подробная инструкция — в [README](https://github.com/Yaroslav133777/Lessons/blob/main/README.md#установка).

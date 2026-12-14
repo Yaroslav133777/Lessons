@@ -6,25 +6,23 @@
 
 ## Установка
 
-Готовые сборки лежат на странице [Releases](https://github.com/Yaroslav133777/Lessons/releases/latest). В каждом релизе 8 архивов: 4 платформы × 2 варианта. Скачайте только нужный.
+Готовые сборки лежат на странице [Releases](https://github.com/Yaroslav133777/Lessons/releases/latest). В каждом релизе 6 архивов: 3 платформы × 2 варианта. Скачайте только нужный.
 
 ### Без .NET — всё уже внутри
 
 | Система | Архитектура | Файл |
 | --- | --- | --- |
-| Windows | x64 | `LessonsProject-vX.Y.Z-windows-x64-standalone.zip` |
-| Linux | x64 | `LessonsProject-vX.Y.Z-linux-x64-standalone.zip` |
-| macOS | Apple Silicon (M1/M2/M3/M4) | `LessonsProject-vX.Y.Z-macos-apple-silicon-standalone.zip` |
-| macOS | Intel | `LessonsProject-vX.Y.Z-macos-intel-standalone.zip` |
+| Windows | x64 | `LessonsProject-v1-windows-x64-standalone.zip` |
+| Linux | x64 | `LessonsProject-v1-linux-x64-standalone.zip` |
+| macOS | Apple Silicon | `LessonsProject-v1-macos-apple-silicon-standalone.zip` |
 
 ### С .NET Runtime 11
 
 | Система | Архитектура | Файл |
 | --- | --- | --- |
-| Windows | x64 | `LessonsProject-vX.Y.Z-windows-x64-requires-dotnet.zip` |
-| Linux | x64 | `LessonsProject-vX.Y.Z-linux-x64-requires-dotnet.zip` |
-| macOS | Apple Silicon (M1/M2/M3/M4) | `LessonsProject-vX.Y.Z-macos-apple-silicon-requires-dotnet.zip` |
-| macOS | Intel | `LessonsProject-vX.Y.Z-macos-intel-requires-dotnet.zip` |
+| Windows | x64 | `LessonsProject-v1-windows-x64-requires-dotnet.zip` |
+| Linux | x64 | `LessonsProject-v1-linux-x64-requires-dotnet.zip` |
+| macOS | Apple Silicon | `LessonsProject-v1-macos-apple-silicon-requires-dotnet.zip` |
 
 * **`standalone`** — ничего устанавливать не нужно, все зависимости уже в архиве.
 * **`requires-dotnet`** — лёгкий вариант, требует установленный [.NET Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0).
@@ -32,30 +30,11 @@
 ### Запуск
 
 1. Распакуйте архив.
-2. Запустите приложение:
-   * **Windows:** двойной клик по `LessonsProject.exe` (или `LessonsProject.exe` в терминале).
-   * **macOS / Linux:**
-     ```bash
-     chmod +x LessonsProject
-     ./LessonsProject
-     ```
-3. Если macOS блокирует запуск неподписанного приложения:
-   ```bash
-   xattr -d com.apple.quarantine ./LessonsProject
-   ```
-   Если Windows показывает предупреждение SmartScreen, нажмите «Подробнее» → «Выполнить в любом случае».
+2. Дважды кликните по `LessonsProject.exe` (Windows) или `LessonsProject` (macOS/Linux).
 
-Контрольные суммы архивов лежат в `SHA256SUMS.txt` на странице релиза:
+Если macOS блокирует запуск: откройте **Системные настройки → Конфиденциальность и безопасность** и нажмите **«Всё равно открыть»**.
 
-```bash
-shasum -a 256 -c SHA256SUMS.txt
-```
-
-Для варианта **`requires-dotnet`** приложение также можно запустить явно через рантайм:
-
-```bash
-dotnet LessonsProject.dll
-```
+Если Windows показывает предупреждение SmartScreen, нажмите «Подробнее» → «Выполнить в любом случае».
 
 ### Логирование
 
@@ -84,13 +63,13 @@ dotnet test UnitTests/UnitTests.csproj -c Release
 
 ## Релиз
 
-Релиз создаётся автоматически: workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) собирает архивы для Windows, Linux и macOS (с .NET внутри и без него), считает контрольные суммы и публикует GitHub Release.
+Релиз создаётся автоматически: workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) собирает 6 архивов для Windows, Linux и macOS Apple Silicon (с .NET внутри и без него) и публикует GitHub Release.
 
 Чтобы выпустить новую версию, поставьте тег и отправьте его на GitHub:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1
+git push origin v1
 ```
 
 Ручная публикация одного архива:
