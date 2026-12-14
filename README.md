@@ -2,18 +2,72 @@
 
 ### Консольное приложение для управления учебными занятиями.
 
-## Требования
+[![Последний релиз](https://img.shields.io/github/v/release/Yaroslav133777/Lessons?display_name=tag&sort=semver)](https://github.com/Yaroslav133777/Lessons/releases/latest)
 
-### .NET SDK 11.0+
+## Установка
 
-## Сборка и запуск
+Готовые сборки лежат на странице [Releases](https://github.com/Yaroslav133777/Lessons/releases/latest). Выберите архив под свою систему и один из двух вариантов:
+
+| Вариант | Архитектура | Файл |
+| --- | --- | --- |
+| **Без .NET** (всё внутри) | Windows x64 | `LessonsProject-vX.Y.Z-win-x64-self-contained.zip` |
+| | Linux x64 | `LessonsProject-vX.Y.Z-linux-x64-self-contained.zip` |
+| | macOS Apple Silicon | `LessonsProject-vX.Y.Z-osx-arm64-self-contained.zip` |
+| | macOS Intel | `LessonsProject-vX.Y.Z-osx-x64-self-contained.zip` |
+| **С .NET Runtime 11** | Windows x64 | `LessonsProject-vX.Y.Z-win-x64-dotnet.zip` |
+| | Linux x64 | `LessonsProject-vX.Y.Z-linux-x64-dotnet.zip` |
+| | macOS Apple Silicon | `LessonsProject-vX.Y.Z-osx-arm64-dotnet.zip` |
+| | macOS Intel | `LessonsProject-vX.Y.Z-osx-x64-dotnet.zip` |
+
+* **`self-contained`** — ничего устанавливать не нужно, все зависимости уже в архиве.
+* **`dotnet`** — лёгкий вариант, требует установленный [.NET Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0).
+
+### Запуск
+
+1. Распакуйте архив.
+2. Запустите приложение:
+   * **Windows:** двойной клик по `LessonsProject.exe` (или `LessonsProject.exe` в терминале).
+   * **macOS / Linux:**
+     ```bash
+     chmod +x LessonsProject
+     ./LessonsProject
+     ```
+3. Если macOS блокирует запуск неподписанного приложения:
+   ```bash
+   xattr -d com.apple.quarantine ./LessonsProject
+   ```
+   Если Windows показывает предупреждение SmartScreen, нажмите «Подробнее» → «Выполнить в любом случае».
+
+Контрольные суммы архивов лежат в `SHA256SUMS.txt` на странице релиза:
+
+```bash
+shasum -a 256 -c SHA256SUMS.txt
+```
+
+Для варианта **`dotnet`** приложение также можно запустить явно через рантайм:
+
+```bash
+dotnet LessonsProject.dll
+```
+
+### Логирование
+
+Добавьте флаг `--log`, чтобы включить логирование:
+
+```bash
+./LessonsProject --log
+```
+
+## Сборка и запуск из исходников
+
+### Требования
+
+* .NET SDK 11.0+
 
 ```bash
 dotnet build LessonsProject.sln -c Release
 dotnet run --project LessonsProject/LessonsProject.csproj -c Release
 ```
-
-### Запуск с логированием: добавьте `--log`.
 
 ## Тесты
 
@@ -23,8 +77,18 @@ dotnet test LessonsProject.sln -c Release
 
 ## Релиз
 
-### Публикация:
+Релиз создаётся автоматически: workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) собирает архивы для Windows, Linux и macOS (с .NET внутри и без него), считает контрольные суммы и публикует GitHub Release.
+
+Чтобы выпустить новую версию, поставьте тег и отправьте его на GitHub:
 
 ```bash
-dotnet publish LessonsProject/LessonsProject.csproj -c Release -o ./publish
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Ручная публикация одного архива:
+
+```bash
+dotnet publish LessonsProject/LessonsProject.csproj -c Release -r osx-arm64 --self-contained true \
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o ./publish
 ```
