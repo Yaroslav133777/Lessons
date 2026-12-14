@@ -6,21 +6,28 @@
 
 ## Установка
 
-Готовые сборки лежат на странице [Releases](https://github.com/Yaroslav133777/Lessons/releases/latest). Выберите архив под свою систему и один из двух вариантов:
+Готовые сборки лежат на странице [Releases](https://github.com/Yaroslav133777/Lessons/releases/latest). В каждом релизе 8 архивов: 4 платформы × 2 варианта. Скачайте только нужный.
 
-| Вариант | Архитектура | Файл |
+### Без .NET — всё уже внутри
+
+| Система | Архитектура | Файл |
 | --- | --- | --- |
-| **Без .NET** (всё внутри) | Windows x64 | `LessonsProject-vX.Y.Z-win-x64-self-contained.zip` |
-| | Linux x64 | `LessonsProject-vX.Y.Z-linux-x64-self-contained.zip` |
-| | macOS Apple Silicon | `LessonsProject-vX.Y.Z-osx-arm64-self-contained.zip` |
-| | macOS Intel | `LessonsProject-vX.Y.Z-osx-x64-self-contained.zip` |
-| **С .NET Runtime 11** | Windows x64 | `LessonsProject-vX.Y.Z-win-x64-dotnet.zip` |
-| | Linux x64 | `LessonsProject-vX.Y.Z-linux-x64-dotnet.zip` |
-| | macOS Apple Silicon | `LessonsProject-vX.Y.Z-osx-arm64-dotnet.zip` |
-| | macOS Intel | `LessonsProject-vX.Y.Z-osx-x64-dotnet.zip` |
+| Windows | x64 | `LessonsProject-vX.Y.Z-windows-x64-standalone.zip` |
+| Linux | x64 | `LessonsProject-vX.Y.Z-linux-x64-standalone.zip` |
+| macOS | Apple Silicon (M1/M2/M3/M4) | `LessonsProject-vX.Y.Z-macos-apple-silicon-standalone.zip` |
+| macOS | Intel | `LessonsProject-vX.Y.Z-macos-intel-standalone.zip` |
 
-* **`self-contained`** — ничего устанавливать не нужно, все зависимости уже в архиве.
-* **`dotnet`** — лёгкий вариант, требует установленный [.NET Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0).
+### С .NET Runtime 11
+
+| Система | Архитектура | Файл |
+| --- | --- | --- |
+| Windows | x64 | `LessonsProject-vX.Y.Z-windows-x64-requires-dotnet.zip` |
+| Linux | x64 | `LessonsProject-vX.Y.Z-linux-x64-requires-dotnet.zip` |
+| macOS | Apple Silicon (M1/M2/M3/M4) | `LessonsProject-vX.Y.Z-macos-apple-silicon-requires-dotnet.zip` |
+| macOS | Intel | `LessonsProject-vX.Y.Z-macos-intel-requires-dotnet.zip` |
+
+* **`standalone`** — ничего устанавливать не нужно, все зависимости уже в архиве.
+* **`requires-dotnet`** — лёгкий вариант, требует установленный [.NET Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0).
 
 ### Запуск
 
@@ -44,7 +51,7 @@
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-Для варианта **`dotnet`** приложение также можно запустить явно через рантайм:
+Для варианта **`requires-dotnet`** приложение также можно запустить явно через рантайм:
 
 ```bash
 dotnet LessonsProject.dll

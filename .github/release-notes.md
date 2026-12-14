@@ -1,17 +1,36 @@
 ## Установка
 
-Выберите архив для своей системы:
+В релизе 8 архивов: по два на каждую платформу. Скачайте только нужный.
 
-- **Без .NET** — файл `*-self-contained.zip`: все зависимости уже внутри, ничего устанавливать не нужно.
-- **С .NET Runtime 11** — файл `*-dotnet.zip`: лёгкий вариант, требует установленный [.NET Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0).
+### Без .NET — всё уже внутри
 
-| Система | Архитектура | Без .NET | С .NET |
-| --- | --- | --- | --- |
-| Windows | x64 | `win-x64-self-contained.zip` | `win-x64-dotnet.zip` |
-| Linux | x64 | `linux-x64-self-contained.zip` | `linux-x64-dotnet.zip` |
-| macOS | Apple Silicon | `osx-arm64-self-contained.zip` | `osx-arm64-dotnet.zip` |
-| macOS | Intel | `osx-x64-self-contained.zip` | `osx-x64-dotnet.zip` |
+| Система | Архитектура | Файл |
+| --- | --- | --- |
+| Windows | x64 | `LessonsProject-vX.Y.Z-windows-x64-standalone.zip` |
+| Linux | x64 | `LessonsProject-vX.Y.Z-linux-x64-standalone.zip` |
+| macOS | Apple Silicon (M1/M2/M3/M4) | `LessonsProject-vX.Y.Z-macos-apple-silicon-standalone.zip` |
+| macOS | Intel | `LessonsProject-vX.Y.Z-macos-intel-standalone.zip` |
 
-После распаковки запустите `LessonsProject.exe` (Windows) или `./LessonsProject` (macOS/Linux). На macOS может понадобиться `xattr -d com.apple.quarantine ./LessonsProject`.
+### С .NET Runtime 11
+
+| Система | Архитектура | Файл |
+| --- | --- | --- |
+| Windows | x64 | `LessonsProject-vX.Y.Z-windows-x64-requires-dotnet.zip` |
+| Linux | x64 | `LessonsProject-vX.Y.Z-linux-x64-requires-dotnet.zip` |
+| macOS | Apple Silicon (M1/M2/M3/M4) | `LessonsProject-vX.Y.Z-macos-apple-silicon-requires-dotnet.zip` |
+| macOS | Intel | `LessonsProject-vX.Y.Z-macos-intel-requires-dotnet.zip` |
+
+Для варианта `requires-dotnet` нужен [.NET Runtime 11.0](https://dotnet.microsoft.com/download/dotnet/11.0).
+
+### Запуск
+
+1. Распакуйте архив.
+2. Запустите `LessonsProject.exe` (Windows) или `./LessonsProject` (macOS/Linux).
+3. На macOS при блокировке неподписанного приложения выполните:
+   ```bash
+   xattr -d com.apple.quarantine ./LessonsProject
+   ```
+
+Контрольные суммы всех архивов — в `SHA256SUMS.txt`.
 
 Подробная инструкция — в [README](https://github.com/Yaroslav133777/Lessons/blob/main/README.md#установка).
