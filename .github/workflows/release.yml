@@ -9,7 +9,7 @@ on:
       tag:
         description: "Тег релиза (должен уже существовать)"
         required: true
-        default: "v1.0.1"
+        default: "v1.0.2"
 
 permissions:
   contents: write
@@ -24,16 +24,18 @@ jobs:
     name: Test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.RELEASE_TAG }}
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "11.0.x"
 
+      # LessonsProject.sln не хранится в репозитории (см. .gitignore),
+      # поэтому запускаем тесты напрямую через проект.
       - name: Run tests
-        run: dotnet test LessonsProject.sln -c Release --nologo
+        run: dotnet test UnitTests/UnitTests.csproj -c Release --nologo
 
   build:
     name: Build ${{ matrix.label }}
@@ -55,11 +57,11 @@ jobs:
       RID: ${{ matrix.rid }}
       LABEL: ${{ matrix.label }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.RELEASE_TAG }}
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "11.0.x"
 
@@ -106,7 +108,7 @@ jobs:
           (cd dist/framework-dependent && zip -qr "../../artifacts/LessonsProject-${RELEASE_TAG}-${LABEL}-requires-dotnet.zip" .)
           ls -lh artifacts
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: packages-${{ matrix.label }}
           path: artifacts/*.zip
@@ -118,9 +120,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: release-assets
           merge-multiple: true

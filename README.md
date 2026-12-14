@@ -72,14 +72,14 @@ dotnet LessonsProject.dll
 * .NET SDK 11.0+
 
 ```bash
-dotnet build LessonsProject.sln -c Release
+dotnet build LessonsProject/LessonsProject.csproj -c Release
 dotnet run --project LessonsProject/LessonsProject.csproj -c Release
 ```
 
 ## Тесты
 
 ```bash
-dotnet test LessonsProject.sln -c Release
+dotnet test UnitTests/UnitTests.csproj -c Release
 ```
 
 ## Релиз
