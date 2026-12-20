@@ -140,5 +140,4 @@ jobs:
             --repo "${GITHUB_REPOSITORY}" \
             --target "${GITHUB_SHA}" \
             --title "LessonsProject ${RELEASE_TAG}" \
-            --generate-notes \
             --latest
