@@ -136,11 +136,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sed "s/vX.Y.Z/${RELEASE_TAG}/g" .github/release-notes.md > release-notes.md
           gh release create "${RELEASE_TAG}" release-assets/* \
             --repo "${GITHUB_REPOSITORY}" \
             --target "${GITHUB_SHA}" \
             --title "LessonsProject ${RELEASE_TAG}" \
-            --notes "$(cat release-notes.md)" \
             --generate-notes \
             --latest
