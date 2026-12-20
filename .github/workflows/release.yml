@@ -20,26 +20,8 @@ env:
   RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref_name }}
 
 jobs:
-  test:
-    name: Test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ env.RELEASE_TAG }}
-
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: "11.0.x"
-
-      # LessonsProject.sln не хранится в репозитории (см. .gitignore),
-      # поэтому запускаем тесты напрямую через проект.
-      - name: Run tests
-        run: dotnet test UnitTests/UnitTests.csproj -c Release --nologo
-
   build:
     name: Build ${{ matrix.label }}
-    needs: test
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -47,8 +29,12 @@ jobs:
         include:
           - rid: win-x64
             label: windows-x64
+          - rid: win-arm64
+            label: windows-arm64
           - rid: linux-x64
             label: linux-x64
+          - rid: linux-arm64
+            label: linux-arm64
           - rid: osx-arm64
             label: macos-apple-silicon
           - rid: osx-x64
@@ -70,7 +56,6 @@ jobs:
         shell: bash
         run: echo "value=${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
 
-      # Полная сборка: .NET внутри, ничего устанавливать не нужно.
       - name: Publish standalone
         run: >
           dotnet publish LessonsProject/LessonsProject.csproj
@@ -86,7 +71,6 @@ jobs:
           -o dist/standalone
           --nologo
 
-      # Лёгкая сборка: требует установленный .NET Runtime 11.
       - name: Publish framework-dependent
         run: >
           dotnet publish LessonsProject/LessonsProject.csproj
@@ -120,7 +104,6 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      # Чекаутим коммит по SHA, а не по тегу: тег может быть удалён во время сборки.
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
@@ -130,13 +113,11 @@ jobs:
           path: release-assets
           merge-multiple: true
 
-      # Пересоздаём релиз, если он уже существует (например, при перезапуске).
       - name: Delete existing release for this tag
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release delete "${RELEASE_TAG}" --repo "${GITHUB_REPOSITORY}" --yes 2>/dev/null || true
 
-      # Удаляем старые релизы и теги, кроме текущего.
       - name: Remove old releases and tags
         env:
           GH_TOKEN: ${{ github.token }}

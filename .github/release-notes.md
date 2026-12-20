@@ -1,13 +1,13 @@
 ## Установка
 
-В релизе 8 архивов: 4 платформы × 2 варианта. Скачайте только нужный.
-
 ### Без .NET — всё уже внутри
 
 | Система | Архитектура | Файл |
 | --- | --- | --- |
 | Windows | x64 | `LessonsProject-vX.Y.Z-windows-x64-standalone.zip` |
+| Windows | arm64 | `LessonsProject-vX.Y.Z-windows-arm64-standalone.zip` |
 | Linux | x64 | `LessonsProject-vX.Y.Z-linux-x64-standalone.zip` |
+| Linux | arm64 | `LessonsProject-vX.Y.Z-linux-arm64-standalone.zip` |
 | macOS | Apple Silicon | `LessonsProject-vX.Y.Z-macos-apple-silicon-standalone.zip` |
 | macOS | Intel | `LessonsProject-vX.Y.Z-macos-intel-standalone.zip` |
 
@@ -16,7 +16,9 @@
 | Система | Архитектура | Файл |
 | --- | --- | --- |
 | Windows | x64 | `LessonsProject-vX.Y.Z-windows-x64-requires-dotnet.zip` |
+| Windows | arm64 | `LessonsProject-vX.Y.Z-windows-arm64-requires-dotnet.zip` |
 | Linux | x64 | `LessonsProject-vX.Y.Z-linux-x64-requires-dotnet.zip` |
+| Linux | arm64 | `LessonsProject-vX.Y.Z-linux-arm64-requires-dotnet.zip` |
 | macOS | Apple Silicon | `LessonsProject-vX.Y.Z-macos-apple-silicon-requires-dotnet.zip` |
 | macOS | Intel | `LessonsProject-vX.Y.Z-macos-intel-requires-dotnet.zip` |
 

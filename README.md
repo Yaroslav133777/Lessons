@@ -6,14 +6,16 @@
 
 ## Установка
 
-Готовые сборки лежат на странице [Releases](https://github.com/Yaroslav133777/Lessons/releases/latest). В каждом релизе 8 архивов: 4 платформы × 2 варианта. Скачайте только нужный.
+Готовые сборки лежат на странице [Releases](https://github.com/Yaroslav133777/Lessons/releases/latest). В каждом релизе 12 архивов: 6 платформ × 2 варианта. Скачайте только нужный.
 
 ### Без .NET — всё уже внутри
 
 | Система | Архитектура | Файл |
 | --- | --- | --- |
 | Windows | x64 | `LessonsProject-v1.0.0-windows-x64-standalone.zip` |
+| Windows | arm64 | `LessonsProject-v1.0.0-windows-arm64-standalone.zip` |
 | Linux | x64 | `LessonsProject-v1.0.0-linux-x64-standalone.zip` |
+| Linux | arm64 | `LessonsProject-v1.0.0-linux-arm64-standalone.zip` |
 | macOS | Apple Silicon | `LessonsProject-v1.0.0-macos-apple-silicon-standalone.zip` |
 | macOS | Intel | `LessonsProject-v1.0.0-macos-intel-standalone.zip` |
 
@@ -22,7 +24,9 @@
 | Система | Архитектура | Файл |
 | --- | --- | --- |
 | Windows | x64 | `LessonsProject-v1.0.0-windows-x64-requires-dotnet.zip` |
+| Windows | arm64 | `LessonsProject-v1.0.0-windows-arm64-requires-dotnet.zip` |
 | Linux | x64 | `LessonsProject-v1.0.0-linux-x64-requires-dotnet.zip` |
+| Linux | arm64 | `LessonsProject-v1.0.0-linux-arm64-requires-dotnet.zip` |
 | macOS | Apple Silicon | `LessonsProject-v1.0.0-macos-apple-silicon-requires-dotnet.zip` |
 | macOS | Intel | `LessonsProject-v1.0.0-macos-intel-requires-dotnet.zip` |
 
@@ -65,7 +69,7 @@ dotnet test UnitTests/UnitTests.csproj -c Release
 
 ## Релиз
 
-Релиз создаётся автоматически: workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) собирает 8 архивов для Windows, Linux и macOS Apple Silicon/Intel (с .NET внутри и без него) и публикует GitHub Release.
+Релиз создаётся автоматически: workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) собирает 12 архивов для Windows (x64/arm64), Linux (x64/arm64) и macOS Apple Silicon/Intel (с .NET внутри и без него) и публикует GitHub Release.
 
 Чтобы выпустить новую версию, поставьте тег и отправьте его на GitHub:
 

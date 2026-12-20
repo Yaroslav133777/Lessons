@@ -7,7 +7,7 @@ public class RegularLesson
 
     public virtual string GetInfo()
     {
-        string info = $"Дата занятия - {LessonDateFormat.Format(Date)}\n" +
+        string info = $"Дата занятия - {Date}\n" +
                       $"Аудитория - {AudienceName}\n" +
                       $"Имя преподавателя - {ProfessorName}";
         return info;
